@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastros - Sistema</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🎓 Sistema Escolar</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3" id="userName"></span>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Menu</h5>
+                        <div class="d-grid gap-2">
+                            <a href="home.html" class="btn btn-outline-primary">Alunos</a>
+                            <a href="cadastro-sistema.html" class="btn btn-primary">Cadastros</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Navegação</h6>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="showSection('aluno')">Cadastrar Aluno</button>
+                            <button class="btn btn-outline-primary" onclick="showSection('turma')">Cadastrar Turma</button>
+                            <button class="btn btn-outline-primary" onclick="showSection('curso')">Cadastrar Curso</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <!-- Seção Cadastro de Aluno -->
+                <div class="card fade-in" id="section-aluno">
+                    <div class="card-header">
+                        <h4 class="mb-0">📝 Cadastrar Novo Aluno</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCadastroAluno">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nome Completo</label>
+                                        <input type="text" class="form-control" id="alunoNome" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Idade</label>
+                                        <input type="number" class="form-control" id="alunoIdade" min="1" max="100" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">CPF (apenas números)</label>
+                                        <input type="text" class="form-control" id="alunoCpf" maxlength="11" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="alunoEmail" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Turma</label>
+                                        <select class="form-select" id="alunoTurma" required>
+                                            <option value="">Selecione uma turma</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Curso</label>
+                                        <select class="form-select" id="alunoCurso" required>
+                                            <option value="">Selecione um curso</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Cadastrar Aluno</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Seção Cadastro de Turma -->
+                <div class="card fade-in d-none" id="section-turma">
+                    <div class="card-header">
+                        <h4 class="mb-0">🏫 Cadastrar Nova Turma</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCadastroTurma">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nome da Turma</label>
+                                        <input type="text" class="form-control" id="turmaNome" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Ano</label>
+                                        <input type="number" class="form-control" id="turmaAno" 
+                                               min="2020" max="2030" value="2024" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Turno</label>
+                                        <select class="form-select" id="turmaTurno" required>
+                                            <option value="Manhã">Manhã</option>
+                                            <option value="Tarde">Tarde</option>
+                                            <option value="Noite">Noite</option>
+                                            <option value="Integral">Integral</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Cadastrar Turma</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Seção Cadastro de Curso -->
+                <div class="card fade-in d-none" id="section-curso">
+                    <div class="card-header">
+                        <h4 class="mb-0">📚 Cadastrar Novo Curso</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCadastroCurso">
+                            <div class="mb-3">
+                                <label class="form-label">Nome do Curso</label>
+                                <input type="text" class="form-control" id="cursoNome" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Descrição</label>
+                                <textarea class="form-control" id="cursoDescricao" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Cadastrar Curso</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1050"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Verificar autenticação
+        const user = auth.getLoggedUser();
+        if (!user || user.tipo !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('userName').textContent = `Olá, ${user.nome}`;
+
+        // Carregar selects
+        carregarSelects();
+
+        function carregarSelects() {
+            const turmas = adminManager.listarTurmas();
+            const cursos = adminManager.listarCursos();
+            
+            const selectTurma = document.getElementById('alunoTurma');
+            const selectCurso = document.getElementById('alunoCurso');
+
+            // Limpar options exceto o primeiro
+            selectTurma.innerHTML = '<option value="">Selecione uma turma</option>';
+            selectCurso.innerHTML = '<option value="">Selecione um curso</option>';
+
+            turmas.forEach(turma => {
+                const option = document.createElement('option');
+                option.value = turma.id;
+                option.textContent = `${turma.nome} - ${turma.turno}`;
+                selectTurma.appendChild(option);
+            });
+
+            cursos.forEach(curso => {
+                const option = document.createElement('option');
+                option.value = curso.id;
+                option.textContent = curso.nome;
+                selectCurso.appendChild(option);
+            });
+        }
+
+        function showSection(section) {
+            // Esconder todas as seções
+            document.getElementById('section-aluno').classList.add('d-none');
+            document.getElementById('section-turma').classList.add('d-none');
+            document.getElementById('section-curso').classList.add('d-none');
+            
+            // Mostrar seção selecionada
+            document.getElementById(`section-${section}`).classList.remove('d-none');
+        }
+
+        // Formulário Cadastro Aluno
+        document.getElementById('formCadastroAluno').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dados = {
+                nome: document.getElementById('alunoNome').value,
+                idade: document.getElementById('alunoIdade').value,
+                cpf: document.getElementById('alunoCpf').value,
+                email: document.getElementById('alunoEmail').value,
+                turmaId: document.getElementById('alunoTurma').value,
+                cursoId: document.getElementById('alunoCurso').value
+            };
+
+            try {
+                adminManager.cadastrarAluno(dados);
+                showAlert('Aluno cadastrado com sucesso!', 'success');
+                this.reset();
+                carregarSelects(); // Recarregar selects caso tenha novas opções
+            } catch (error) {
+                showAlert(error.message, 'danger');
+            }
+        });
+
+        // Formulário Cadastro Turma
+        document.getElementById('formCadastroTurma').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('turmaNome').value;
+            const ano = document.getElementById('turmaAno').value;
+            const turno = document.getElementById('turmaTurno').value;
+
+            try {
+                adminManager.cadastrarTurma(nome, ano, turno);
+                showAlert('Turma cadastrada com sucesso!', 'success');
+                this.reset();
+                carregarSelects();
+            } catch (error) {
+                showAlert(error.message, 'danger');
+            }
+        });
+
+        // Formulário Cadastro Curso
+        document.getElementById('formCadastroCurso').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('cursoNome').value;
+            const descricao = document.getElementById('cursoDescricao').value;
+
+            try {
+                adminManager.cadastrarCurso(nome, descricao);
+                showAlert('Curso cadastrado com sucesso!', 'success');
+                this.reset();
+                carregarSelects();
+            } catch (error) {
+                showAlert(error.message, 'danger');
+            }
+        });
+
+        // Máscaras
+        document.getElementById('alunoCpf').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        function logout() {
+            auth.logout();
+            window.location.href = 'index.html';
+        }
+
+        // Mostrar seção de aluno por padrão
+        showSection('aluno');
+    </script>
+</body>
+</html>

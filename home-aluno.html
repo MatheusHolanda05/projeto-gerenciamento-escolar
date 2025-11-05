@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Cadastro - Aluno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="#">🎓 Área do Aluno</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3" id="userName"></span>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">👤 Meu Cadastro</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="dadosAluno">
+                            <!-- Dados carregados via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações da Turma -->
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">🏫 Informações da Turma</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="infoTurma">
+                            <!-- Dados carregados via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações do Curso -->
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📚 Informações do Curso</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="infoCurso">
+                            <!-- Dados carregados via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/aluno.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Verificar autenticação
+        const user = auth.getLoggedUser();
+        if (!user || user.tipo !== 'aluno') {
+            window.location.href = 'login-aluno.html';
+        }
+
+        document.getElementById('userName').textContent = `Olá, ${user.nome}`;
+        
+        // Carregar dados do aluno
+        carregarDadosAluno();
+
+        function carregarDadosAluno() {
+            const alunoManager = new AlunoManager();
+            const dados = alunoManager.getDadosCompletos(user.id);
+
+            // Dados Pessoais
+            document.getElementById('dadosAluno').innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Nome:</strong> ${dados.aluno.nome}</p>
+                        <p><strong>Idade:</strong> ${dados.aluno.idade} anos</p>
+                        <p><strong>CPF:</strong> ${formatarCPF(dados.aluno.cpf)}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Matrícula:</strong> ${dados.aluno.matricula}</p>
+                        <p><strong>Email:</strong> ${dados.aluno.email}</p>
+                        <p><strong>Data de Cadastro:</strong> ${new Date(dados.aluno.dataCadastro).toLocaleDateString('pt-BR')}</p>
+                    </div>
+                </div>
+            `;
+
+            // Informações da Turma
+            if (dados.turma) {
+                document.getElementById('infoTurma').innerHTML = `
+                    <p><strong>Nome da Turma:</strong> ${dados.turma.nome}</p>
+                    <p><strong>Ano:</strong> ${dados.turma.ano}</p>
+                    <p><strong>Turno:</strong> ${dados.turma.turno}</p>
+                    <p><strong>Data de Criação:</strong> ${new Date(dados.turma.dataCriacao).toLocaleDateString('pt-BR')}</p>
+                `;
+            } else {
+                document.getElementById('infoTurma').innerHTML = `
+                    <p class="text-muted">Nenhuma turma vinculada</p>
+                `;
+            }
+
+            // Informações do Curso
+            if (dados.curso) {
+                document.getElementById('infoCurso').innerHTML = `
+                    <p><strong>Nome do Curso:</strong> ${dados.curso.nome}</p>
+                    <p><strong>Descrição:</strong> ${dados.curso.descricao || 'Sem descrição'}</p>
+                    <p><strong>Data de Criação:</strong> ${new Date(dados.curso.dataCriacao).toLocaleDateString('pt-BR')}</p>
+                `;
+            } else {
+                document.getElementById('infoCurso').innerHTML = `
+                    <p class="text-muted">Nenhum curso vinculado</p>
+                `;
+            }
+        }
+
+        function logout() {
+            auth.logout();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
